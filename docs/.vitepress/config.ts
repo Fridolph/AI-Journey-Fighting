@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress'
-import mathjax3 from 'markdown-it-mathjax3'
 
 export default defineConfig({
   title: 'AI Journey Fighting',
@@ -8,10 +7,10 @@ export default defineConfig({
   lang: 'zh-CN',
 
   // Markdown configuration
+  // math: true 会加载 markdown-it-mathjax3，并把 <mjx-*> 注册为自定义元素；
+  // 之前手动 md.use(mathjax3) 缺少注册，导致公式在构建时被当作未知组件丢弃。
   markdown: {
-    config: (md) => {
-      md.use(mathjax3)
-    }
+    math: true,
   },
 
   themeConfig: {
@@ -241,6 +240,23 @@ export default defineConfig({
                 { text: '16 ElasticSearch 全文检索', link: '/agents/agent-development/16-es-fulltext' },
                 { text: '17 Neo4j 知识图谱 + GraphRAG', link: '/agents/agent-development/17-neo4j-graphrag' },
                 { text: '18 LangChain 第一阶段总结', link: '/agents/agent-development/18-langchain-summary' },
+              ]
+            },
+            {
+              text: 'Agent 系统课',
+              collapsed: false,
+              items: [
+                { text: '总览', link: '/agents/agent-course/' },
+                { text: '01 从聊天机器人开始认识大语言模型', link: '/agents/agent-course/01-from-chatbot-to-llm' },
+                { text: '02 AI、机器学习、深度学习与大语言模型', link: '/agents/agent-course/02-ai-ml-dl-llm' },
+                { text: '03 大语言模型如何生成内容', link: '/agents/agent-course/03-how-llm-generates' },
+                { text: '04 深入 Token：模型处理文本的基本单位', link: '/agents/agent-course/04-token-in-depth' },
+                { text: '05 模型调用原理：Prompt、Message 与模型输入', link: '/agents/agent-course/05-model-call-context' },
+                { text: '06 深入上下文管理：为 Agent 实现 Context Budget', link: '/agents/agent-course/06-context-budget' },
+                { text: '07 生成随机性、模型幻觉与能力边界', link: '/agents/agent-course/07-randomness-and-boundaries' },
+                { text: '08 模型分类与 Model Router', link: '/agents/agent-course/08-model-router' },
+                { text: '09 深入 Transformer：上下文、注意力与生成', link: '/agents/agent-course/09-transformer' },
+                { text: '10 第一章总结：知识串联与实践复盘', link: '/agents/agent-course/10-chapter1-summary' },
               ]
             },
             { text: '多模态应用', link: '/agents/multimodal/' },

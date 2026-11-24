@@ -1,0 +1,13 @@
+{
+  "name": "attention-demo",
+  "version": "1.0.0",
+  "description": "单头注意力手工演示：Q/K/V、Softmax 与加权汇总",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "demo": "node attention-demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

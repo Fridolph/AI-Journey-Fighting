@@ -1,0 +1,14 @@
+{
+  "name": "model-router-demo",
+  "version": "1.0.0",
+  "description": "Model Router 教学示例：任务画像 → 路由 → 执行",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "demo": "node router-demo.cjs",
+    "test": "node --test router-demo.test.cjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
