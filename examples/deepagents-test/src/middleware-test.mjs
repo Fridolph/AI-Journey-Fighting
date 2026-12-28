@@ -20,7 +20,7 @@ const loggingMiddleware = createMiddleware({
   },
   beforeModel: (state) => {
     console.log(
-      `[Logging] 即将调用模型，当前消息数: ${state.messages.length}，已调用: ${state.modelCallCount} 次`
+      `[Logging] 即将调用模型，当前消息数: ${state.messages.length}，已调用: ${state.modelCallCount} 次`,
     );
   },
   afterModel: (state) => {
@@ -34,7 +34,7 @@ const loggingMiddleware = createMiddleware({
   },
   afterAgent: (state) => {
     console.log(
-      `[Logging] agent 结束，累计模型调用: ${state.modelCallCount} 次\n`
+      `[Logging] agent 结束，累计模型调用: ${state.modelCallCount} 次\n`,
     );
   },
 });
@@ -46,9 +46,7 @@ const addContextMiddleware = createMiddleware({
     console.log("[AddContext] 注入额外 system 上下文");
     return handler({
       ...request,
-      systemMessage: request.systemMessage.concat(
-        "\n\n 请用一句话简洁回答。"
-      ),
+      systemMessage: request.systemMessage.concat("\n\n 请用一句话简洁回答。"),
     });
   },
 });
@@ -61,9 +59,11 @@ const blockedContentMiddleware = createMiddleware({
     hook: (state) => {
       const last = state.messages.at(-1);
       const text =
-        typeof last?.content === "string" ? last.content : String(last?.content ?? "");
-      if (text.includes("BLOCKED")) {
-        console.log("[Blocked] 检测到 BLOCKED，短路结束");
+        typeof last?.content === "string"
+          ? last.content
+          : String(last?.content ?? "");
+      if (text.includes("革命")) {
+        console.log("[Blocked] 检测到敏感词，短路结束");
         return {
           messages: [new AIMessage("该请求已被 middleware 拦截，无法处理。")],
           jumpTo: "end",
@@ -96,13 +96,14 @@ const agent = createAgent({
 });
 
 for (const text of [
-  "用中文说：middleware 是什么？",
-  "这句话包含 BLOCKED 关键词",
+  "解释一下: 革命的真正意义是什么？",
+  // "这句话包含 BLOCKED 关键词",
 ]) {
   console.log("\n用户:", text);
   const { messages, modelCallCount } = await agent.invoke({
     messages: [new HumanMessage(text)],
   });
-  console.log("回复:", messages.at(-1)?.content);
+  console.log("\n回复:", messages.at(-1)?.content);
   console.log("modelCallCount:", modelCallCount);
+  console.log("\n", "-".repeat(50), "\n");
 }

@@ -9,11 +9,12 @@ import {
 } from "deepagents";
 
 const skills = "/.agents/skills/";
-const output = "src/deepagents/output/deepagents-skills-flow.excalidraw";
+// const output = "src/deepagents/output/deepagents-skills-flow.excalidraw";
+const output = "src/deepagents/output/url-to-render-flow.excalidraw";
 
 if (!existsSync(".agents/skills/excalidraw-diagram-generator/SKILL.md")) {
   throw new Error(
-    "未找到 excalidraw-diagram-generator，请先: npx skills add github/awesome-copilot --skill excalidraw-diagram-generator -y"
+    "未找到 excalidraw-diagram-generator，请先: npx skills add github/awesome-copilot --skill excalidraw-diagram-generator -y",
   );
 }
 
@@ -36,22 +37,33 @@ const backend = await LocalShellBackend.create({
 const agent = createAgent({
   model,
   tools: [],
-  systemPrompt: "按 skills 库完成任务，需要时 read_file 对应 SKILL.md。中文回答。",
+  systemPrompt:
+    "按 skills 库完成任务，需要时 read_file 对应 SKILL.md。中文回答。",
   middleware: [
     createSkillsMiddleware({ backend, sources: [skills] }),
     createFilesystemMiddleware({ backend }),
   ],
 });
 
+// const prompt = [
+//   "画一张流程图，描述本项目的 skills-agent 工作流：",
+//   "用户 Prompt → createAgent → createSkillsMiddleware → createFilesystemMiddleware → 模型回复。",
+//   `保存为 ${output}。要求：`,
+//   "- 顶部大标题 + 副标题",
+//   "- 每个主节点 numbered（①②…）且框内 2～3 行中文说明",
+//   "- 右侧一列「说明：…」补充细节",
+//   "- 箭头上标注阶段名（如 invoke、wrapModelCall）",
+//   "- 底部图例（颜色含义 + 如何运行 demo）",
+// ].join("\n");
+
 const prompt = [
-  "画一张流程图，描述本项目的 skills-agent 工作流：",
-  "用户 Prompt → createAgent → createSkillsMiddleware → createFilesystemMiddleware → 模型回复。",
-  `保存为 ${output}。要求：`,
+  "画一张流程图，以全栈视角回答经典面试题：从浏览器输入URL到页面渲染发生了什么的完整过程",
+  `可以划分为多个阶段, 保存为 ${output}。要求：`,
   "- 顶部大标题 + 副标题",
   "- 每个主节点 numbered（①②…）且框内 2～3 行中文说明",
-  "- 右侧一列「说明：…」补充细节",
-  "- 箭头上标注阶段名（如 invoke、wrapModelCall）",
-  "- 底部图例（颜色含义 + 如何运行 demo）",
+  "- 右侧一列「说明：…」补充相关细节",
+  "- 箭头上标注阶段名",
+  "- 底部图例（颜色含义 + 如何快速记忆）",
 ].join("\n");
 
 console.log("用户:", prompt);
@@ -69,7 +81,7 @@ function chunkText(chunk) {
 
 const stream = await agent.streamEvents(
   { messages: [new HumanMessage(prompt)] },
-  { recursionLimit: 100 }
+  { recursionLimit: 100 },
 );
 
 let skillsMetadata;
@@ -95,7 +107,10 @@ try {
 }
 
 console.log("\n");
-console.log("skills:", skillsMetadata?.map((s) => s.name));
+console.log(
+  "skills:",
+  skillsMetadata?.map((s) => s.name),
+);
 if (existsSync(output)) {
   console.log("图表:", output);
   console.log("打开: https://excalidraw.com → Open → 选择该文件");
