@@ -25,12 +25,12 @@ export class ConversationsService {
 
   constructor(
     @InjectEntityManager()
-    private readonly em: EntityManager,
+    private readonly entityManager: EntityManager,
   ) {}
 
   /** 用户 → 会话（一对多） */
   async findConversationsByUserId(userId: number) {
-    const user = await this.em.findOne(User, {
+    const user = await this.entityManager.findOne(User, {
       where: { id: userId },
       relations: { conversations: true },
       order: { conversations: { createdAt: 'DESC' } },
@@ -45,7 +45,7 @@ export class ConversationsService {
 
   /** 会话 → 消息（一对多） */
   async findMessagesByConversationId(conversationId: number) {
-    const conversation = await this.em.findOne(Conversation, {
+    const conversation = await this.entityManager.findOne(Conversation, {
       where: { id: conversationId },
       relations: { messages: true },
       order: { messages: { createdAt: 'ASC' } },
@@ -78,7 +78,7 @@ export class ConversationsService {
     searchText: string,
     limit = 5,
   ): Promise<SemanticSearchResult[]> {
-    const conversation = await this.em.findOne(Conversation, {
+    const conversation = await this.entityManager.findOne(Conversation, {
       where: { id: conversationId },
     });
 
@@ -88,7 +88,7 @@ export class ConversationsService {
 
     const vector = await this.embedQuery(searchText);
 
-    const rows: SemanticSearchResult[] = await this.em.query(
+    const rows: SemanticSearchResult[] = await this.entityManager.query(
       `SELECT id, conversation_id, role, content, created_at,
               1 - (embedding <=> $1::vector) AS similarity
        FROM messages
@@ -112,10 +112,10 @@ export class ConversationsService {
         );
       }
       this.embeddings = new OpenAIEmbeddings({
-        model: process.env.EMBEDDING_MODEL || 'text-embedding-v3',
-        apiKey: process.env.OPENAI_API_KEY,
+        model: process.env.EMBEDDINGS_MODEL,
+        apiKey: process.env.EMBEDDINGS_API_KEY,
         configuration: {
-          baseURL: process.env.OPENAI_BASE_URL,
+          baseURL: process.env.EMBEDDINGS_URL,
         },
       });
     }

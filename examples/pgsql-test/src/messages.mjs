@@ -8,18 +8,35 @@ let embeddings;
 
 function getEmbeddings() {
   if (!embeddings) {
+    const model = process.env.EMBEDDING_MODEL?.trim();
+    const apiKey = process.env.EMBEDDING_API_KEY?.trim();
+    const baseURL = process.env.EMBEDDING_URL?.trim();
+
+    if (!model || !apiKey || !baseURL) {
+      throw new Error(
+        "请配置 EMBEDDING_MODEL、EMBEDDING_API_KEY、EMBEDDING_URL",
+      );
+    }
+
     embeddings = new OpenAIEmbeddings({
-      model: process.env.EMBEDDING_MODEL || "text-embedding-v3",
-      apiKey: process.env.OPENAI_API_KEY,
+      model,
+      apiKey,
+      dimensions: 1024,
       configuration: {
-        baseURL: process.env.OPENAI_BASE_URL,
+        baseURL,
       },
     });
   }
+
   return embeddings;
 }
 
-async function createMessage(conversationId, role, content, withEmbedding = false) {
+async function createMessage(
+  conversationId,
+  role,
+  content,
+  withEmbedding = false,
+) {
   if (!VALID_ROLES.includes(role)) {
     throw new Error(`role 必须是 ${VALID_ROLES.join("、")} 之一`);
   }
@@ -30,7 +47,7 @@ async function createMessage(conversationId, role, content, withEmbedding = fals
       `INSERT INTO messages (conversation_id, role, content, embedding)
        VALUES ($1, $2, $3, $4::vector)
        RETURNING id, conversation_id, role, content, created_at`,
-      [conversationId, role, content, JSON.stringify(vector)]
+      [conversationId, role, content, JSON.stringify(vector)],
     );
     return rows[0];
   }
@@ -39,7 +56,7 @@ async function createMessage(conversationId, role, content, withEmbedding = fals
     `INSERT INTO messages (conversation_id, role, content)
      VALUES ($1, $2, $3)
      RETURNING *`,
-    [conversationId, role, content]
+    [conversationId, role, content],
   );
   return rows[0];
 }
@@ -47,8 +64,9 @@ async function createMessage(conversationId, role, content, withEmbedding = fals
 async function getMessageById(id) {
   const { rows } = await query(
     `SELECT id, conversation_id, role, content, created_at
-     FROM messages WHERE id = $1`,
-    [id]
+    FROM messages
+    WHERE id = $1`,
+    [id],
   );
   return rows[0] ?? null;
 }
@@ -59,7 +77,7 @@ async function getMessagesByConversationId(conversationId) {
      FROM messages
      WHERE conversation_id = $1
      ORDER BY created_at ASC`,
-    [conversationId]
+    [conversationId],
   );
   return rows;
 }
@@ -72,14 +90,14 @@ async function updateMessage(id, content, withEmbedding = false) {
        SET content = $1, embedding = $2::vector
        WHERE id = $3
        RETURNING id, conversation_id, role, content, created_at`,
-      [content, JSON.stringify(vector), id]
+      [content, JSON.stringify(vector), id],
     );
     return rows[0] ?? null;
   }
 
   const { rows } = await query(
     `UPDATE messages SET content = $1 WHERE id = $2 RETURNING *`,
-    [content, id]
+    [content, id],
   );
   return rows[0] ?? null;
 }
@@ -98,7 +116,7 @@ async function searchSimilarMessages(conversationId, searchText, limit = 5) {
      WHERE conversation_id = $2 AND embedding IS NOT NULL
      ORDER BY embedding <=> $1::vector
      LIMIT $3`,
-    [JSON.stringify(vector), conversationId, limit]
+    [JSON.stringify(vector), conversationId, limit],
   );
   return rows;
 }
