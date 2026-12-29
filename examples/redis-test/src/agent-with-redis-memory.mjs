@@ -1,5 +1,5 @@
 /**
- * 基于 Redis 的 Agent 短期记忆 
+ * 基于 Redis 的 Agent 短期记忆
  *
  * 模式：
  * - invoke 前：从 Redis 读取该会话的 messages
@@ -14,7 +14,7 @@
 import "dotenv/config";
 import Redis from "ioredis";
 import * as readline from "node:readline/promises";
-import { stdin , stdout } from "node:process";
+import { stdin, stdout } from "node:process";
 import { ChatOpenAI } from "@langchain/openai";
 import {
   mapChatMessagesToStoredMessages,
@@ -60,7 +60,12 @@ class RedisMessageStore {
 
   async saveMessages(sessionId, messages) {
     const payload = JSON.stringify(mapChatMessagesToStoredMessages(messages));
-    await this.redis.set(this.messagesKey(sessionId), payload, "EX", this.ttlSeconds);
+    await this.redis.set(
+      this.messagesKey(sessionId),
+      payload,
+      "EX",
+      this.ttlSeconds,
+    );
   }
 
   async clear(sessionId) {
@@ -126,7 +131,7 @@ console.log("输入 exit / quit / :q 退出，:clear 清空记忆\n");
 const rl = readline.createInterface({ input: stdin, output: stdout });
 let prevCount = (await store.loadMessages(SESSION_ID)).length;
 
-try {   
+try {
   while (true) {
     const userText = (await rl.question("你: ")).trim();
     if (!userText) continue;
@@ -140,7 +145,12 @@ try {
       continue;
     }
 
-    const { messages } = await invokeWithMemory(agent, store, SESSION_ID, userText);
+    const { messages } = await invokeWithMemory(
+      agent,
+      store,
+      SESSION_ID,
+      userText,
+    );
     console.log("\n助手:", messages.at(-1)?.content);
     console.log(`当前消息数: ${messages.length}`);
     if (messages.length < prevCount + 2) {
