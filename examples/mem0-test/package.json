@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/mem0-test.mjs",
     "cleanup": "node src/mem0-test.mjs --cleanup",
-    "agent": "node src/agent-redis-mem0.mjs",
+    "agent": "node src/mem0-redis-mem0-agent.mjs",
     "scoped-memory": "node src/mem0-scoped-memory-test.mjs add",
     "scoped-memory:search": "node src/mem0-scoped-memory-test.mjs search",
     "scoped-memory:cleanup": "node src/mem0-scoped-memory-test.mjs --cleanup",
