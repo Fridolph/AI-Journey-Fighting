@@ -1,6 +1,16 @@
 # 📒 AI学习记录总览
 
-这里集中记录我所有的AI学习内容，按照不同领域进行分类整理。
+这里记录我从前端走向 AI 应用开发的学习过程。跟课时按章节读，排查具体问题时可以直接从实验进入。
+
+## 最近在练什么
+
+| 学习主题 | 带着问题读 |
+| --- | --- |
+| [多模态与 OSS 直传](./multimodal/) | 原图已经能预览，为什么作品列表仍然为空？ |
+| [RabbitMQ 消息路由与确认](./fullstack/backend/rabbitmq.md) | 如何让向量库和全文检索服务各收到同一份文档？ |
+| [Deep Agent 与 Langfuse](./agent-development/19-langfuse-evaluation.md) | 模型答对了 59，怎样检查它是否真的使用了工具？ |
+
+在[项目实战](./projects/)里，用一次文档上传和问答推演三个环节如何衔接。[学习资源](./resources/)列出了对应源码和归档笔记的位置。
 
 ---
 
@@ -36,26 +46,16 @@
 - 安全与对齐
 
 ### 6. [Agent开发](./agent-development/)
-- Agent核心架构
-- 工具调用实现
-- 记忆系统设计
-- 规划与推理能力
-- 多Agent协作
-- Agent框架使用(LangChain, AutoGPT等)
+- 从工具调用、记忆与 RAG 到 LangGraph 多智能体
+- 用 Langfuse 追踪工具调用，比较固定用例的评测结果
 
 ### 7. [多模态应用](./multimodal/)
-- 图文理解模型
-- 语音识别与合成
-- 多模态融合技术
-- 文生图/文生视频应用
-- 多模态Agent开发
+- 文生图和参考图编辑，上传签名与图片读取
+- [TTS 与 ASR 语音交互](./agent-development/13-tts-stt.md)
 
 ### 8. [项目实战](./projects/)
-- 实际项目开发记录
-- 代码实现详解
-- 问题排查与解决
-- 性能优化经验
-- 部署上线流程
+- 从页面现象追到服务端，记录实验条件和排查依据
+- 用文档入库推演任务状态、重复投递和回答质量
 
 ### 9. [学习资源](./resources/)
 - 优质课程推荐
@@ -71,11 +71,13 @@
 
 ---
 
-## 💡 学习心得
+## 全栈开发
 
-> 持续更新中...
+从 [NestJS](./fullstack/backend/nestjs.md) 接住请求，按[数据存储与查询需求](./fullstack/database/)选择数据库。遇到需要排队的任务，再看 [RabbitMQ](./fullstack/backend/rabbitmq.md) 的交接与确认。
 
-## 📅 最近更新
+## 📅 学习里程碑
+
+- 新增[多模态、异步任务和 Agent 评测实验](./projects/)，补充 [Redis 会话记忆](./fullstack/database/redis.md#agent-memory) 和 [PostgreSQL 向量检索](./fullstack/database/postgresql.md#pgvector)
 
 - 2026-11-24：新增【Agent 系统课 · 第一章 01～10 完结】，示例落地 `examples/model-router/`、`examples/attention-demo/`
 - 2026-04-01：新增【概念22 · 提示词工程】，完成沟通范式之道学习

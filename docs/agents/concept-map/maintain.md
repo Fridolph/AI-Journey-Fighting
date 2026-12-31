@@ -192,13 +192,13 @@ docs: [
 
 每次学一个新主题，建议按这个顺序维护：
 
-1. 先在 `drafts/<category>/` 记录学习过程
+1. 先在 `drafts/<category>/` 记录学习过程。笔记归档到 `examples/<category>/docs/` 后，同步更新节点中的 `sourceFile()`，可对照 Memory 节点
 2. 确认这个概念属于哪个分组
-3. 在 `conceptNodes` 新增节点
+3. 在 `conceptNodes` 更新已有节点的实验、状态和链接，新概念再单独建节点
 4. 在 `conceptLinks` 补上和已有概念的关系
 5. 先检查站内是否已经有对应文档：
    有的话优先挂 `docLink()`；没有的话再挂 `sourceFile()`
-6. 打开 `/agents/concept-map/` 肉眼检查布局
+6. 打开 `/agents/concept-map/` 检查布局，点开站内章节和仓库文件。站内路径从 `/agents/` 开始，详情组件通过 `withBase()` 补齐部署前缀
 
 ## 八、常见问题
 

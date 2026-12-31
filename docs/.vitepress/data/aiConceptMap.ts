@@ -183,7 +183,8 @@ export const conceptNodes: ConceptNode[] = [
     experiments: ['调高 temperature，观察同一个问题的回答稳定性变化。'],
     docs: [
       docLink('大语言模型', '/agents/foundation/10-llm'),
-      docLink('预训练与微调', '/agents/foundation/12-pretraining-finetuning')
+      docLink('预训练与微调', '/agents/foundation/12-pretraining-finetuning'),
+      docLink('多模态输入与 AI Canvas', '/agents/multimodal/')
     ]
   },
   {
@@ -249,7 +250,10 @@ export const conceptNodes: ConceptNode[] = [
       sourceFile('RAG Pipeline v4', 'examples/resume-memory-rag-qa/src/rag4/rag-pipeline-v4.mjs')
     ],
     experiments: ['打印 query、召回片段、最终 prompt，观察回答依赖哪一步。'],
-    docs: [docLink('RAG', '/agents/foundation/19-rag')]
+    docs: [
+      docLink('RAG', '/agents/foundation/19-rag'),
+      docLink('RabbitMQ 与文档索引任务', '/agents/fullstack/backend/rabbitmq')
+    ]
   },
   {
     id: 'tool-calling',
@@ -294,12 +298,14 @@ export const conceptNodes: ConceptNode[] = [
     keyQuestion: '短期上下文、长期记忆、向量检索记忆分别解决什么问题？',
     examples: [
       sourceFile('Memory 示例目录', 'examples/memory-test/src'),
-      sourceFile('Memory 学习草稿目录', 'drafts/memory-test')
+      sourceFile('Redis 会话记忆', 'examples/redis-test/src/agent-with-redis-memory.mjs'),
+      sourceFile('pgvector 相似消息检索', 'examples/pgsql-test/src/messages.mjs')
     ],
     experiments: ['打印每轮 messages，观察历史长度如何影响模型决策。'],
     docs: [
       sourceFile('Memory 示例源码', 'examples/memory-test/src/history-test.mjs'),
-      sourceFile('Memory 学习草稿', 'drafts/memory-test/01-Memory基础与History持久化.md')
+      sourceFile('Memory 与 History 学习笔记', 'examples/memory-test/docs/01-Memory基础与History持久化.md'),
+      docLink('记忆系统与三种策略', '/agents/agent-development/02-agent-memory')
     ]
   },
   {
@@ -341,14 +347,22 @@ export const conceptNodes: ConceptNode[] = [
     label: 'Evaluation',
     subtitle: '质量评测',
     groupId: 'engineering',
-    status: 'later',
+    status: 'learning',
     x: 52,
     y: 92,
     summary: 'Evaluation 用测试集、指标和人工复盘判断 RAG / Agent 是否真的变好。',
     keyQuestion: '我怎么知道这次 Prompt、召回或 Agent 改动不是只对一个例子有效？',
-    examples: [sourceFile('RAG 测试样例目录', 'examples/rag-test/tests')],
-    experiments: ['为 RAG 准备 10 个固定问题，每次修改后记录命中率和答案依据。'],
+    examples: [
+      sourceFile('Deep Agent 单次追踪', 'examples/langfuse-test/src/index.mjs'),
+      sourceFile('数据集与评分函数', 'examples/langfuse-test/src/evaluate.mjs'),
+      sourceFile('RAG 测试样例目录', 'examples/rag-test/tests')
+    ],
+    experiments: [
+      '用「上海天气未知」测试上海天气题，检查关键词得分能否反映任务完成情况。',
+      '为 RAG 准备 10 个固定问题，每次修改后记录命中率和答案依据。'
+    ],
     docs: [
+      docLink('Langfuse 追踪与评测', '/agents/agent-development/19-langfuse-evaluation'),
       sourceFile('RAG 测试材料', 'examples/rag-test/tests/rag-test-base.md'),
       sourceFile('RAG 大样本测试', 'examples/rag-test/tests/rag-test-large.md')
     ]

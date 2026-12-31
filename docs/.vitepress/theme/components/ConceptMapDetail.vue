@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { withBase } from 'vitepress'
 import type { ConceptGroup, ConceptNode } from '../../data/aiConceptMap'
 import { conceptStatusLabels } from '../../data/aiConceptMap'
 
@@ -50,7 +51,7 @@ const exampleLinks = computed(() =>
       <ul class="concept-detail__list">
         <li v-for="example in exampleLinks" :key="example.href">
           <a
-            :href="example.href"
+            :href="withBase(example.href)"
             :target="example.external ? '_blank' : undefined"
             :rel="example.external ? 'noreferrer' : undefined"
           >
@@ -64,7 +65,7 @@ const exampleLinks = computed(() =>
       <a
         v-for="doc in docLinks"
         :key="doc.href"
-        :href="doc.href"
+        :href="withBase(doc.href)"
         :target="doc.external ? '_blank' : undefined"
         :rel="doc.external ? 'noreferrer' : undefined"
       >

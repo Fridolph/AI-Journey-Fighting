@@ -35,7 +35,7 @@ features:
     link: /articles/
   - icon: 🏗️
     title: 项目实战
-    details: 实际项目开发经验、代码实现、问题解决，从理论到落地
+    details: 从 AI Canvas 图片直传、RabbitMQ 消息路由到 Langfuse 评测，练习定位一次请求的结果
     link: /agents/projects/
   - icon: 📚
     title: 学习资源

@@ -96,18 +96,29 @@
 | LangGraph 系统学 | `examples/langgraph-test/` | 博主教程：LangGraph 从图到多智能体 |
 | AGUI 协议 | `examples/agui-backend/`、`agui-frontend/` | 博主教程：AGUI + Vercel AI SDK |
 | 定时任务 | `examples/cron-job-tool/` | 博主教程：NestJS CronJob |
+| 多模态 | `examples/ai-canvas/` | [OSS 直传与作品记录](../multimodal/) |
+| 消息队列 | `examples/rabbitmq-test/` | [任务确认与四种交换机](../fullstack/backend/rabbitmq.md) |
+| Deep Agents | `examples/deepagents-test/`、`examples/langfuse-test/` | [追踪工具调用和评测结果](../agent-development/19-langfuse-evaluation.md) |
+| 会话与检索 | `examples/redis-test/`、`examples/pgsql-test/` | [Redis 短期记忆](../fullstack/database/redis.md#agent-memory) 与 [pgvector 相似消息检索](../fullstack/database/postgresql.md#pgvector) |
 
 ---
 
 ## 🧪 自己的学习产出
 
-除了参考教程，本仓库也积累了大量一手实验记录和复盘文章：
+跟着源码复现时，我会先看示例目录旁的笔记。下面列的是仓库内路径，方便从站内章节回到原始记录。
 
-- **`drafts/`** — 各阶段学习记录（60+ 篇），含环境搭建、踩坑排查、对照实验
-- **`docs/articles/`** — 30 篇已发表文章，分「Agent 设计模式」和「AI Agent 全栈学习」两个系列
-- **`docs/agents/`** — VitePress 知识文档，含 AI 基础概念、Agent 开发、全栈数据库等
+| 想找的内容 | 笔记位置 |
+| --- | --- |
+| Prompt、解析器、工具和 LCEL | `examples/` 下的 `prompt-template-test`、`output-parser-test`、`tool-test`、`runnable-test` 各自的 `docs/` |
+| 记忆、RAG 和检索 | `examples/` 下的 `memory-test`、`rag-test`、`advanced-rag`、`es-test`、`neo4j-graphrag` 各自的 `docs/` |
+| Nest 流式接口与定时任务、语音交互、PostgreSQL | `examples/nest-feature/docs/`、`examples/tts-stt-test/docs/`、`examples/pgsql-test/docs/` |
+| 多模态直传与异步处理 | `examples/ai-canvas/01-多模态与OSS前端直传.md`、`examples/rabbitmq-test/note.md` |
+| Deep Agents 中间件、Langfuse 架构与评测 | `examples/deepagents-test/note.md`、`examples/langfuse-test/docs/note.md`、`examples/langfuse-test/README.md` |
+| LangSmith 的 RAG 评测对照 | `examples/langsmith-test/src/eval/` 下的 `run_eval.mjs` 和 `evaluators.mjs` |
+| 简历问答迭代和前后端开发约定 | `drafts/my-resume/resume-memory-rag-qa/`、`drafts/my-resume/` |
+| Milvus 召回实验与 LangGraph 笔记 | `drafts/milvus-test/`、`drafts/langgraph-test/` |
 
----
+站内可以按[章节](../agent-development/)或[具体问题](../projects/)阅读，也可以浏览[已发表文章](/articles/)。
 
 ---
 
@@ -119,13 +130,13 @@
 
 > 📁 [github.com/Fridolph/AI-Journey-Fighting](https://github.com/Fridolph/AI-Journey-Fighting)
 
-**AI 学习旅程的全记录仓库**（即本项目）。从 AI 入门概念 → Agent 设计模式 → 工具使用 → RAG → 多智能体 → 全栈落地，系统梳理 30 篇已发表文章 + 60+ 篇学习记录 + 16 个可运行示例 Demo。配套 VitePress 文档站点，可作为 AI Agent 开发的入门参考。
+**AI 学习旅程的全记录仓库**（即本项目）。从 AI 入门概念、Agent 设计模式和工具使用，逐步走到 RAG、多智能体、全栈应用和效果评测。
 
 | 维度 | 说明 |
 |------|------|
 | 技术栈 | VitePress、LangChain.js、LangGraph、Milvus、ElasticSearch、NestJS |
 | 内容 | 15 篇 Agent 设计模式 + 15 篇全栈实战文章 |
-| 示例 | 16 个可运行 demo（tool / RAG / memory / Milvus / LangGraph / NestJS / AGUI） |
+| 示例 | 工具调用、记忆、检索、多模态交互、异步任务与评测 |
 
 ### 2. resume-memory-rag-qa
 

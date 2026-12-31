@@ -1,6 +1,8 @@
 # ai
 .agents
 
+rabbitmq_data
+
 # Logs
 logs
 *.log

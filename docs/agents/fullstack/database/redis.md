@@ -193,6 +193,32 @@ async function getUser(id) {
 
 从缓存读写到中级后端开发所需的 Redis 能力。覆盖高级数据结构、发布订阅、持久化、集群概念和分布式锁。
 
+## Agent 实验 · 退出终端后还能接着聊吗 {#agent-memory}
+
+在 [Agent 记忆实验](../../agent-development/02-agent-memory.md) 里，历史消息要重新送进模型，才能延续对话。[Redis 会话示例](https://github.com/Fridolph/AI-Journey-Fighting/blob/main/examples/redis-test/src/agent-with-redis-memory.mjs) 把这一轮读写放在 `invokeWithMemory` 里。
+
+```text
+按 sessionId 取出 JSON → 还原消息对象 → 追加本轮 HumanMessage
+        → agent.invoke → 序列化返回的 messages → SET key payload EX 1800
+```
+
+这里用一个 String 保存整段消息快照。默认过期时间是 1800 秒，每次成功写回都会重新计时。Agent 的摘要中间件以 8 条消息为触发阈值，配置保留最近 4 条。**摘要控制下次交给模型的内容，TTL 控制快照还能在 Redis 里保留多久。** 一轮对话通常有多条消息，8 条消息也就不等于提问 8 次。
+
+在独立练习环境里准备好 Redis、示例依赖和模型配置，运行下列命令。对话和摘要都可能调用模型。
+
+```bash
+cd examples/redis-test
+MEMORY_SESSION_ID=study-a MEMORY_TTL_SECONDS=120 node src/agent-with-redis-memory.mjs
+```
+
+1. 告诉它「我习惯用 TypeScript」，观察写回消息数和 TTL，用 `exit` 退出。
+2. 两分钟内用相同命令重启，问「我习惯用什么语言？」。先看日志加载了多少条历史，再看回答。只凭答对一次，很难排除猜测。
+3. 换成 `study-b`，或等 `study-a` 过期后再试。首次读取应该没有此前的消息。`:clear` 会主动清空当前会话，只在自己的测试会话中使用。
+
+如果同一会话同时发出两次请求，两边可能读到相同的旧快照，后写入的结果覆盖先写入的结果。扩展成 Web 服务时，还要做用户与会话归属校验，并考虑按会话串行处理或版本检查。
+
+要找很早以前的相关内容，可以接着看 [pgvector 相似消息检索](./postgresql.md#pgvector)。
+
 ## 发布订阅（Pub/Sub）
 
 Pub/Sub 是 Redis 内置的轻量级消息系统——生产者发消息，所有订阅该频道的消费者同时收到：
@@ -208,7 +234,7 @@ PUBLISH notifications "用户注册: user_123"
 # 终端 A 会实时收到两条消息
 ```
 
-> Pub/Sub 的消息是**即发即忘**的——没有消息持久化，订阅者不在线时消息丢失。如果需要可靠的消息队列，用 Redis Stream（见下文）或 RabbitMQ/Kafka。
+> Pub/Sub 只向当时在线的订阅者推送消息。要让离线消费者恢复后继续处理任务，可以比较 Redis Streams 和 [RabbitMQ 的队列与消费确认](../backend/rabbitmq.md)。
 
 ## 高级数据结构
 

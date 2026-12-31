@@ -42,6 +42,14 @@
 |------|------|---------|
 | 18 | [LangChain 学习总结：AI Agent 第一阶段学习完成](./18-langchain-summary.md) | 七大组件回顾（ChatModel/Prompt/Parser/Tool/Memory/RAG/LCEL） |
 
+### 追踪与评测（19）
+
+| 序号 | 文章 | 核心主题 |
+|------|------|---------|
+| 19 | [用 Langfuse 追踪和评测 Deep Agent](./19-langfuse-evaluation.md) | 跟踪工具调用 → 固定数据集 → 检查评分规则的误判 |
+
+如果想顺着业务链路继续读，可以从[多模态应用的文件直传](../multimodal/)走到 [RabbitMQ 的异步索引任务](../fullstack/backend/rabbitmq.md)，最后在[项目实战](../projects/)里对照每一步的验收条件。
+
 ## 项目代码
 
 所有文章引用代码位于 `examples/` 目录下：
@@ -65,9 +73,10 @@
 | `examples/nest-dockerfile-test/` | 15 篇 |
 | `examples/es-test/` | 16 篇 |
 | `examples/neo4j-graphrag/` | 17 篇 |
+| `examples/langfuse-test/` | 19 篇，单次 Trace 和批量评测 |
 
 ## 学习建议
 
 1. **不要只是读文章**——每篇文章都关联了可运行的代码，跑一遍比看十遍更有效
-2. **按顺序学**——01-06 是 Agent 开发基石，07-12 是 LangGraph 从入门到多智能体，13-17 是语音/协议/部署/检索/图谱等进阶能力，18 是阶段总结
+2. **按顺序学**——01-06 练基本组件，07-12 学 LangGraph，13-17 练语音、协议、部署与检索，18 回顾第一阶段，19 检查 Agent 执行过程和质量
 3. **关注"为什么"而不是"怎么用"**——每个设计决策背后都有踩坑和迭代，理解"为什么这样做"比记住 API 更有价值

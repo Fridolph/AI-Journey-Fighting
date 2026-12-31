@@ -240,6 +240,7 @@ export default defineConfig({
                 { text: '16 ElasticSearch 全文检索', link: '/agents/agent-development/16-es-fulltext' },
                 { text: '17 Neo4j 知识图谱 + GraphRAG', link: '/agents/agent-development/17-neo4j-graphrag' },
                 { text: '18 LangChain 第一阶段总结', link: '/agents/agent-development/18-langchain-summary' },
+                { text: '19 Langfuse 追踪与评测', link: '/agents/agent-development/19-langfuse-evaluation' },
               ]
             },
             {
@@ -259,7 +260,7 @@ export default defineConfig({
                 { text: '10 第一章总结：知识串联与实践复盘', link: '/agents/agent-course/10-chapter1-summary' },
               ]
             },
-            { text: '多模态应用', link: '/agents/multimodal/' },
+            { text: '多模态应用 · AI Canvas', link: '/agents/multimodal/' },
             { text: '项目实战', link: '/agents/projects/' },
             { text: '学习资源', link: '/agents/resources/' }
           ]
@@ -298,6 +299,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: 'NestJS', link: '/agents/fullstack/backend/nestjs' },
+                { text: 'RabbitMQ 消息路由与确认', link: '/agents/fullstack/backend/rabbitmq' },
               ]
             },
           ]

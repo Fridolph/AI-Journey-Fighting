@@ -808,6 +808,29 @@ CREATE EXTENSION IF NOT EXISTS "pg_trgm";        -- 模糊搜索加速
 CREATE EXTENSION IF NOT EXISTS "hstore";         -- 键值对存储
 ```
 
+## pgvector 实验 · 在会话里找相似消息 {#pgvector}
+
+用户问「我之前想住在哪个城市？」时，按时间倒序取最近五条消息，很可能拿到五条无关的对话。我可以先把问题编码成向量，再到这段会话里找语义最接近的历史消息。
+
+[messages.mjs](https://github.com/Fridolph/AI-Journey-Fighting/blob/main/examples/pgsql-test/src/messages.mjs) 的 `searchSimilarMessages` 用了下面的查询。前提是数据库已安装 pgvector，消息向量和查询向量来自相同的模型与维度配置。示例请求 1024 维。
+
+```sql
+SELECT id, conversation_id, role, content, created_at,
+       1 - (embedding <=> $1::vector) AS similarity
+FROM messages
+WHERE conversation_id = $2 AND embedding IS NOT NULL
+ORDER BY embedding <=> $1::vector
+LIMIT $3
+```
+
+- `$1` 绑定序列化后的查询向量，`::vector` 告诉 PostgreSQL 按向量解析它。`$2` 是会话 ID，`$3` 限制返回条数。业务接口仍需先核实当前用户能访问这个会话。
+- `<=>` 计算余弦距离，越小越接近。两条消息的距离分别为 0.12 和 0.35 时，前一条先返回，展示的相似度分别为 0.88 和 0.65。相似度可以为负，也不能当成答案正确的概率。
+- 直接按距离升序配合 `LIMIT`，有机会利用匹配余弦距离的向量索引。是否真的走索引，要结合表规模、过滤条件和 `EXPLAIN ANALYZE` 判断。
+
+**我会额外测一次编辑消息。** `createMessage` 默认不生成向量，空向量的记录会被排除。`updateMessage` 默认只更新文字，已有向量的记录可能保留旧语义。可以在测试会话里把「想住杭州」改成「想住成都」，分别观察仅更新文本、同步更新向量后的召回和分数。实际应用可以在文字变更时重新计算，或先将旧向量置空，待新向量就绪后再参与检索。
+
+对照阅读 [Redis 会话记忆](./redis.md#agent-memory) 和 [RAG 检索实验](../../agent-development/03-rag-milvus.md)。原始笔记在 `examples/pgsql-test/docs/`。
+
 ## 性能优化清单
 
 | 优化项 | 操作 | 预期效果 |
