@@ -21,6 +21,7 @@
 - Transformer架构详解
 - 大语言模型发展历程
 - 模型训练与微调技术
+- 深入篇：[Transformer 架构学习笔记](./transformer/)（Token → 注意力 → 自回归生成）
 
 ### 2. [Agent 系统课](./agent-course/)
 - 系统课笔记主线：模型能力 → RAG → Tool / MCP → Agent Loop → 框架 → 工程化
@@ -77,6 +78,7 @@
 
 ## 📅 学习里程碑
 
+- 2027-01-01：新增【Transformer 架构学习笔记】01～02，补充 QKV、FFN、KV Cache 与采样策略，配图沉淀到 `docs/agents/transformer/images/`
 - 新增[多模态、异步任务和 Agent 评测实验](./projects/)，补充 [Redis 会话记忆](./fullstack/database/redis.md#agent-memory) 和 [PostgreSQL 向量检索](./fullstack/database/postgresql.md#pgvector)
 
 - 2026-11-24：新增【Agent 系统课 · 第一章 01～10 完结】，示例落地 `examples/model-router/`、`examples/attention-demo/`

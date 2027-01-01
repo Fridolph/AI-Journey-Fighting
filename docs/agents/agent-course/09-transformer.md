@@ -228,3 +228,12 @@ KV Cache 保存已处理位置的 Key/Value，避免每个新 Token 重复计算
 - [课程配套代码仓库](https://github.com/lgd8981289/Agent--Code)
 - Node.js 示例根据课程代码改写，用手工向量演示单头注意力，不代表真实模型运行结果。
 - 课程原文包含配图说明，但本次未提供图片文件；笔记未引用或虚构图片内容。
+
+---
+
+## 延伸阅读：Transformer 架构学习笔记
+
+课后按自己的学习顺序继续深入，把文本进入模型、三种形态、QKV 注意力、FFN、KV Cache 与采样策略串成了一条完整链路，并配了整理过的图示：
+
+- [01｜从 Token 到 Transformer：大模型底层架构一览](../transformer/01-transformer-architecture.md)
+- [02｜QKV 注意力与自回归生成链路详解](../transformer/02-attention-and-generation.md)

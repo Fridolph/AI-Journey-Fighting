@@ -260,6 +260,15 @@ export default defineConfig({
                 { text: '10 第一章总结：知识串联与实践复盘', link: '/agents/agent-course/10-chapter1-summary' },
               ]
             },
+            {
+              text: 'Transformer 架构',
+              collapsed: false,
+              items: [
+                { text: '总览', link: '/agents/transformer/' },
+                { text: '01 从 Token 到 Transformer：架构一览', link: '/agents/transformer/01-transformer-architecture' },
+                { text: '02 QKV 注意力与自回归生成链路', link: '/agents/transformer/02-attention-and-generation' },
+              ]
+            },
             { text: '多模态应用 · AI Canvas', link: '/agents/multimodal/' },
             { text: '项目实战', link: '/agents/projects/' },
             { text: '学习资源', link: '/agents/resources/' }
